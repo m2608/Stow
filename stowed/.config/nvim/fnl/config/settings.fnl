@@ -74,13 +74,6 @@
           value (. option 2)]
       (core.assoc vim.o name value))))
 
-(let [options [[:guifont "Victor Mono:h15"]]]
-  (when vim.g.neovide
-    (each [_ option (ipairs options)]
-      (let [name (. option 1)
-            value (. option 2)]
-        (tset vim.o name value)))))
-
 ;; отключаем netrw
 (core.assoc vim.g :loaded_netrwPlugin 1)
 
@@ -109,17 +102,26 @@
   (each [_ cmd (ipairs commands)]
     (vim.cmd cmd)))
 
-(let [colorscheme-filename (.. (os.getenv "HOME") "/.vimrc_background")]
-  (if (file-exists? colorscheme-filename)
-    (vim.cmd (.. "source" colorscheme-filename))
-    (do
-      ;; Настройка цветовой схемы в соответствие со схемой терминала.
-      (core.assoc vim.o "termguicolors" false)
-      (vim.cmd.colorscheme "default")
-      ;; Фиксы для терминальных схем.
-      (vim.api.nvim_set_hl 0 "Visual"     {:ctermfg 0 :ctermbg 7})
-      (vim.api.nvim_set_hl 0 "TabLine"    {:ctermbg 0 :ctermfg  7 :bold false})
-      (vim.api.nvim_set_hl 0 "TabLineSel" {:ctermbg 4 :ctermfg 15 :bold false}))))
+(if vim.g.neovide
+  (let [options [[:guifont "Victor Mono:h15"]]]
+    (each [_ option (ipairs options)]
+      (let [name (. option 1)
+            value (. option 2)]
+        (tset vim.o name value)))
+    (vim.cmd.colorscheme "nano-theme"))
+
+  (let [colorscheme-filename (.. (os.getenv "HOME") "/.vimrc_background")]
+    (if (file-exists? colorscheme-filename)
+      (vim.cmd (.. "source" colorscheme-filename))
+      (do
+        ;; Настройка цветовой схемы в соответствие со схемой терминала.
+        (core.assoc vim.o "termguicolors" false)
+        (vim.cmd.colorscheme "default")
+        ;; Фиксы для терминальных схем.
+        (vim.api.nvim_set_hl 0 "Visual"     {:ctermfg 0 :ctermbg 7})
+        (vim.api.nvim_set_hl 0 "TabLine"    {:ctermbg 0 :ctermfg  7 :bold false})
+        (vim.api.nvim_set_hl 0 "TabLineSel" {:ctermbg 4 :ctermfg 15 :bold false})))))
+
 
 ;; Настройка диагностических сообщений:
 ;; * отключаем отображение сообщений в строках со сработками,
