@@ -156,8 +156,8 @@
    ["v" "<space>y" "\"+y" {:noremap false :silent false}]
 
    ;; copy as html
-   ["n" "<space>h" ":w !xclip -selection clipboard -t text/html<CR>" {:noremap false :silent true}]
-   ["v" "<space>h" ":w !xclip -selection clipboard -t text/html<CR>" {:noremap false :silent true}]
+   ["n" "<space>h" ":silent w !xclip -selection clipboard -t text/html<CR>" {:noremap false :silent true}]
+   ["v" "<space>h" ":silent w !xclip -selection clipboard -t text/html<CR>" {:noremap false :silent true}]
 
    ;; paste from system clipboard
    ["n" "<space>p" "\"+p"]
