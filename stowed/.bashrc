@@ -8,6 +8,7 @@ export XDG_CONFIG_HOME=$HOME/.config
 export XDG_STATE_HOME=$HOME/.local/state
 export XDG_CACHE_HOME=$HOME/.cache
 
+export HISTFILE="$HOME/.bash_history"
 export HISTSIZE=-1
 export HISTFILESIZE=-1
 
