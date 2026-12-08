@@ -300,3 +300,11 @@ ifeq ($(ARCH),$(filter $(ARCH),amd64))
 else
 	@echo "Unsupported arch: $(ARCH)"
 endif
+
+install-eget:
+ifeq ($(ARCH),$(filter $(ARCH),amd64))
+	$(call get-from-github,zyedidia/eget,"^eget-[0-9.]+-linux_$(ARCH).tar.gz$$") \
+		| bsdtar -C $(HOME)/.local/bin --gz -xf - -s '|.*/||' '*/eget';
+else
+	@echo "Unsupported arch: $(ARCH)"
+endif
